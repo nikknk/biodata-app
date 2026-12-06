@@ -10,7 +10,10 @@ export type TemplateId =
   | "toran"
   | "banarasi"
   | "kalash"
-  | "navy";
+  | "navy"
+  | "imperial"
+  | "sindoor"
+  | "firuza";
 
 export const TEMPLATE_IDS: TemplateId[] = [
   "traditional",
@@ -25,6 +28,9 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "banarasi",
   "kalash",
   "navy",
+  "imperial",
+  "sindoor",
+  "firuza",
 ];
 
 export type OutputLocale = "en" | "hi";

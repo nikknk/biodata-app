@@ -15,6 +15,9 @@ import { ToranTemplate } from "./templates/toran";
 import { BanarasiTemplate } from "./templates/banarasi";
 import { KalashTemplate } from "./templates/kalash";
 import { NavyTemplate } from "./templates/navy";
+import { ImperialTemplate } from "./templates/imperial";
+import { SindoorTemplate } from "./templates/sindoor";
+import { FiruzaTemplate } from "./templates/firuza";
 
 const TEMPLATES: Record<
   TemplateId,
@@ -36,6 +39,9 @@ const TEMPLATES: Record<
   banarasi: BanarasiTemplate,
   kalash: KalashTemplate,
   navy: NavyTemplate,
+  imperial: ImperialTemplate,
+  sindoor: SindoorTemplate,
+  firuza: FiruzaTemplate,
 };
 
 /** Single source of truth — used by both <PDFViewer> preview and download. */

@@ -16,6 +16,7 @@ import { homedir } from "os";
 const TEMPLATES = [
   "traditional","royal","modern","floral","emerald","mandala",
   "peacock","jharokha","toran","banarasi","kalash","navy",
+  "imperial","sindoor","firuza",
 ];
 const LOCALES = (process.argv.includes("--locales")
   ? process.argv[process.argv.indexOf("--locales") + 1]

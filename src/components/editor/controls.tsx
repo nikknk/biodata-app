@@ -69,7 +69,7 @@ export function TemplatePicker() {
 }
 
 
-const THUMB: Record<string, { border: number; header: string; accent: string }> = {
+const THUMB: Record<string, { border: number; header: string; accent: string; dark?: string }> = {
   traditional: { border: 2, header: "diamond", accent: "#b45309" },
   royal: { border: 0, header: "band", accent: "#6d0f2b" },
   modern: { border: 0, header: "bar", accent: "#2563eb" },
@@ -82,16 +82,19 @@ const THUMB: Record<string, { border: number; header: string; accent: string }> 
   banarasi: { border: 2, header: "zari", accent: "#4c1d95" },
   kalash: { border: 1, header: "kalash", accent: "#b91c1c" },
   navy: { border: 1, header: "navy", accent: "#1e3a8a" },
+  imperial: { border: 1, header: "mandala", accent: "#ecc76f", dark: "#2b1240" },
+  sindoor: { border: 1, header: "floral", accent: "#f0cd75", dark: "#4a0d16" },
+  firuza: { border: 1, header: "mandala", accent: "#eed489", dark: "#0d3237" },
 };
 
 function TemplateThumb({ id }: { id: string }) {
   const t = THUMB[id] ?? THUMB.traditional;
   const rows = [0, 1, 2, 3, 4].map((i) => (
-    <rect key={i} x={8} y={30 + i * 8} width={44} height={2.5} rx={1} fill="#d6d3d1" />
+    <rect key={i} x={8} y={30 + i * 8} width={44} height={2.5} rx={1} fill={t.dark ? "#a5946c" : "#d6d3d1"} />
   ));
   return (
     <svg viewBox="0 0 60 76" className="h-full w-full">
-      <rect x={2} y={2} width={56} height={72} rx={2} fill="#fffdf8" stroke={t.accent}
+      <rect x={2} y={2} width={56} height={72} rx={2} fill={t.dark ?? "#fffdf8"} stroke={t.accent}
         strokeWidth={t.border || 0.5} strokeOpacity={0.9} />
       {t.border === 2 && (
         <rect x={5} y={5} width={50} height={66} rx={1} fill="none" stroke={t.accent} strokeWidth={0.5} />
