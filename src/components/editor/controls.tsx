@@ -404,7 +404,15 @@ export function ActionBar({ compact = false }: { compact?: boolean }) {
       >
         <Undo2 size={compact ? 13 : 15} /> {t("undo")}
       </button>
-      {showPricing && <PricingModal onClose={() => setShowPricing(false)} />}
+      {showPricing && (
+        <PricingModal
+          onClose={() => setShowPricing(false)}
+          onUnlocked={() => {
+            setUnlocked(true);
+            setShowPricing(false);
+          }}
+        />
+      )}
     </div>
   );
 }
