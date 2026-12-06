@@ -49,7 +49,10 @@ const DENSITY_SCALE: Record<string, number> = {
  */
 export function resolveTheme(data: BiodataData, base: Theme): Theme {
   const pal = ACCENT_PALETTES[data.accentPalette ?? "template"];
-  const fonts = FONT_PAIRS[data.fontPair ?? "serif"];
+  // Hindi output always needs Devanagari-capable fonts; latin pairs have no
+  // Devanagari glyphs, so the devanagari pair is forced for hindi output.
+  const pairKey = data.outputLocale === "hi" ? "devanagari" : (data.fontPair ?? "serif");
+  const fonts = FONT_PAIRS[pairKey];
   return {
     ...base,
     primary: pal?.primary || base.primary,
