@@ -24,6 +24,8 @@ async function main() {
   const cover = process.argv.includes("--cover");
   const heavy = process.argv.includes("--heavy");
   const devfont = process.argv.includes("--devfont");
+  const texArg = process.argv.find((a) => a.startsWith("--tex="));
+  const tex = texArg ? texArg.split("=")[1] : undefined;
 
   const OUT = resolve("render-preview/out");
   mkdirSync(OUT, { recursive: true });
@@ -38,6 +40,7 @@ async function main() {
       coverPage: cover ? true : sampleBiodata.coverPage,
       photo: undefined,
       fontPair: devfont ? "devanagari" : sampleBiodata.fontPair,
+      bgTexture: (tex ?? sampleBiodata.bgTexture) as never,
     };
     if (heavy) {
       data.aboutMe = sampleBiodata.aboutMe.repeat(3);
