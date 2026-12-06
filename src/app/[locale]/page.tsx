@@ -14,20 +14,6 @@ import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
 import { TEMPLATE_IDS } from "@/lib/biodata";
 
-const TEMPLATE_CARD: Record<string, string> = {
-  traditional: "border-[#b45309] bg-[#fffdf5]",
-  royal: "border-[#fbbf24] bg-[#6d0f2b] text-amber-100",
-  modern: "border-teal-600 bg-white",
-  floral: "border-pink-400 bg-[#fff9f4]",
-  emerald: "border-emerald-200 bg-[#065f46] text-emerald-50",
-  mandala: "border-amber-600 bg-[#fdf8ee]",
-  peacock: "border-teal-700 bg-[#f7fbf9]",
-  jharokha: "border-[#7f1d1d] bg-[#faf3e3]",
-  toran: "border-amber-500 bg-[#fffdf4]",
-  banarasi: "border-violet-900 bg-[#fdfbf5]",
-  kalash: "border-red-700 bg-[#fffaf2]",
-  navy: "border-blue-900 bg-white",
-};
 
 export default async function LandingPage({
   params,
@@ -123,15 +109,24 @@ export default async function LandingPage({
           <p className="mt-2 text-center text-stone-600">
             {t("templatesSubtitle")}
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
             {TEMPLATE_IDS.map((id) => (
-              <div
+              <Link
                 key={id}
-                className={`w-40 shrink-0 snap-start rounded-xl border-2 p-3 text-center text-sm font-semibold shadow-sm ${TEMPLATE_CARD[id]}`}
+                href="/create"
+                className="group overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="mx-auto mb-2 h-16 w-12 rounded border border-current opacity-40" />
-                {tt(id)}
-              </div>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
+                <img
+                  src={`/template-previews/${id}.webp`}
+                  alt={tt(id)}
+                  loading="lazy"
+                  className="aspect-[360/509] w-full object-cover object-top"
+                />
+                <div className="border-t border-stone-100 px-3 py-2.5 text-center text-sm font-semibold text-stone-800 group-hover:text-orange-700">
+                  {tt(id)}
+                </div>
+              </Link>
             ))}
           </div>
         </div>
