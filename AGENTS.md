@@ -54,8 +54,10 @@ correctness, print fidelity, and ease of use for non-technical family users.
 
 As of the initial commit in this repository, the app includes:
 
-- 12 templates: `traditional`, `royal`, `modern`, `floral`, `emerald`,
-  `mandala`, `peacock`, `jharokha`, `toran`, `banarasi`, `kalash`, `navy`.
+- 15 templates: `traditional`, `royal`, `modern`, `floral`, `emerald`,
+  `mandala`, `peacock`, `jharokha`, `toran`, `banarasi`, `kalash`, `navy`,
+  plus premium dark jewel-tone designs `imperial` (purple+gold), `sindoor`
+  (maroon+gold), `firuza` (teal+cream) with vector scrollwork ornaments.
 - Localized landing page and editor at `/en` and `/hi`.
 - Independent output language for the generated PDF (`en` or `hi`).
 - Optional cover page with invocation/icon, photo, candidate type, father-name
@@ -173,7 +175,12 @@ When adding a new `BiodataData` field:
 
 - `src/pdf/document.tsx` — `buildBiodataDocument(data, qr?)`, the single
   document factory used by both preview and downloads.
-- `src/pdf/templates/*.tsx` — 12 template implementations.
+- `src/pdf/templates/*.tsx` — 15 template implementations. The three dark
+  premium templates share `dark-premium.tsx`, a single layout engine
+  parameterized by colorway.
+- `src/pdf/ornaments.tsx` — procedural vector ornament library (spiral
+  scrolls, vines, leaves, mandalas, lattices, lace, lanterns) used by the
+  dark premium templates. Ornaments are filled tapered shapes, not strokes.
 - `src/pdf/components.tsx` — shared PDF primitives: frames, rows, headings,
   icons, photo frame, texture/background helpers, cover page, and theme
   resolution.
@@ -244,6 +251,23 @@ not hide or suppress security warnings. When upgrading Next.js, read the
 current documentation in `node_modules/next/dist/docs/` because this major
 version has breaking changes and agent-generated assumptions based on older
 Next.js versions are unreliable.
+
+## Dark premium template rules
+
+- The dark templates (`imperial`, `sindoor`, `firuza`) invert text: cream body,
+  gold headings. Never render them on light paper.
+- For dark templates these design controls are intentionally inert:
+  `accentPalette` (palette primaries fail contrast on dark paper),
+  `pageBackground` (inverted text requires dark paper), `bgTexture` (each
+  colorway carries its own intrinsic lattice), `pageBorder` (intrinsic
+  ornamental frame). `fontPair` and `density` remain honored. Keep this in
+  sync with `dark-premium.tsx` if behavior changes.
+- Ornament craft: build filled tapered shapes (see `spiralPath`, `vinePath`,
+  `leafPath` in `ornaments.tsx`); uniform-width strokes read as wire, not
+  scrollwork. Iterate with `npx vite-node --config vitest.config.ts
+  scripts/render-preview.tsx` which rasterizes through pdfjs — note pdfjs
+  cannot render embedded Devanagari correctly (Hindi looks garbled there);
+  use `npm run visual-qa` (Chrome pdfium) for Hindi verification.
 
 ## Development workflow expectations
 
