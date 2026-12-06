@@ -40,3 +40,13 @@ body {
   background-color: var(--color-stone-100);
   color: var(--color-stone-900);
 }
+
+/* copy-protection deterrent — inputs stay selectable */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}

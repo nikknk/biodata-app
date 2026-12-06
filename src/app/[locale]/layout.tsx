@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import CopyProtection from "@/components/CopyProtection";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -46,6 +47,7 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body className="min-h-screen bg-stone-50 text-stone-900 antialiased">
         <NextIntlClientProvider messages={messages}>
+        <CopyProtection />
           {children}
         </NextIntlClientProvider>
       </body>

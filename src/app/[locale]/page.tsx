@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   ArrowRight,
-  ExternalLink,
   FileText,
   Heart,
   Languages,
@@ -186,14 +185,7 @@ export default async function LandingPage({
       <footer className="border-t border-stone-200 py-8">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 px-4 text-center">
           <p className="text-sm text-stone-500">{t("footerTagline")}</p>
-          <a
-            href="https://github.com/nikknk/biodata-app"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-stone-900"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <ExternalLink size={15} /> {t("footerSource")}
-          </a>
+
         </div>
       </footer>
     </div>
