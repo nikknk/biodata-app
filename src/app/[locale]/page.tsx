@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
+import TemplateCarousel from "@/components/TemplateCarousel";
 import { TEMPLATE_IDS } from "@/lib/biodata";
 
 
@@ -119,25 +120,8 @@ export default async function LandingPage({
           <p className="mt-2 text-center text-stone-600">
             {t("templatesSubtitle")}
           </p>
-          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {TEMPLATE_IDS.map((id) => (
-              <Link
-                key={id}
-                href="/create"
-                className="group overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export, no optimizer */}
-                <img
-                  src={`/template-previews/${id}.webp`}
-                  alt={tt(id)}
-                  loading="lazy"
-                  className="aspect-[360/509] w-full object-cover object-top"
-                />
-                <div className="border-t border-stone-100 px-3 py-2.5 text-center text-sm font-semibold text-stone-800 group-hover:text-orange-700">
-                  {tt(id)}
-                </div>
-              </Link>
-            ))}
+          <div className="mt-10 px-2 sm:px-6">
+            <TemplateCarousel items={TEMPLATE_IDS.map((id) => ({ id, name: tt(id) }))} />
           </div>
         </div>
       </section>
