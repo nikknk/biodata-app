@@ -63,11 +63,13 @@ export interface DarkColorway {
 function DarkSectionHeading({
   title,
   gold,
+  font,
   scale = 1,
   marginTop = 13,
 }: {
   title: string;
   gold: string;
+  font?: string;
   scale?: number;
   marginTop?: number;
 }) {
@@ -88,6 +90,7 @@ function DarkSectionHeading({
             color: gold,
             letterSpacing: 1.6,
             fontWeight: 700,
+            ...(font ? { fontFamily: font } : {}),
           }}
         >
           {title.toUpperCase()}
@@ -290,6 +293,7 @@ export function DarkPremiumDocument({
               <DarkSectionHeading
                 title={sec.title}
                 gold={cw.goldBright}
+                font={theme.headingFont}
                 scale={scale}
                 marginTop={i === 0 ? 14 : 12}
               />
@@ -315,7 +319,7 @@ export function DarkPremiumDocument({
               ];
             return (
               <View key={k} wrap={false}>
-                <DarkSectionHeading title={title} gold={cw.goldBright} scale={scale} />
+                <DarkSectionHeading title={title} gold={cw.goldBright} font={theme.headingFont} scale={scale} />
                 <Text
                   style={{
                     fontFamily: theme.valueFont,
