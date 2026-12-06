@@ -47,7 +47,7 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css
 function serve(dir, port) {
   return createServer((req, res) => {
     let p = decodeURIComponent(req.url.split("?")[0]);
-    if (p.startsWith("/biodata-app")) p = p.slice("/biodata-app".length) || "/";
+
     const rel = p.endsWith("/")
       ? [p + "index.html", p.slice(0, -1) + ".html"]
       : [p, p + ".html", p + "/index.html"];
@@ -91,7 +91,7 @@ for (const loc of LOCALES) {
   for (const tpl of TEMPLATES) {
     const p = await browser.newPage({ viewport: { width: 1400, height: 950 } });
     p.on("pageerror", (e) => console.log("  PAGEERR:", String(e).slice(0, 160)));
-    const url = `http://localhost:${port}/biodata-app/${loc}/create/`;
+    const url = `http://localhost:${port}/${loc}/create/`;
     const data = { ...seed(tpl), outputLocale: loc };
     await p.goto(url, { waitUntil: "domcontentloaded" });
     await p.evaluate((d) => {

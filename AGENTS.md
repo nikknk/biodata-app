@@ -6,7 +6,7 @@ repository. Read it before making changes.
 ## Canonical locations
 
 - Repository: <https://github.com/nikknk/biodata-app>
-- Production site: <https://nikknk.github.io/biodata-app/>
+- Production site: <https://biodata.nimansoftware.com/>
 - Default branch: `main`
 - Deployment: GitHub Actions → GitHub Pages, static export from `out/`
 
@@ -209,9 +209,7 @@ Rules for PDF work:
 
 ### Static asset/base-path behavior
 
-Production uses base path `/biodata-app` because the site is deployed as a
-project page. `next.config.ts` sets both Next's `basePath` and
-`NEXT_PUBLIC_BASE_PATH` in production. Use `assetUrl()` from `src/lib/asset.ts`
+Production uses custom domain `biodata.nimansoftware.com` and serves at the root. Use `assetUrl()` from `src/lib/asset.ts`
 when constructing public asset URLs that react-pdf must load.
 
 ## Testing and verification expectations
