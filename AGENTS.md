@@ -78,7 +78,7 @@ As of the initial commit in this repository, the app includes:
 
 ## Technology snapshot
 
-- Next.js 16.4.4 App Router with `output: "export"`
+- Next.js 16.5.0 App Router with `output: "export"`
 - React 19.3
 - TypeScript
 - Tailwind CSS v4 through `@tailwindcss/turbopack`
@@ -234,16 +234,14 @@ The initial repository baseline was verified with all 58 tests passing, a
 successful production build, and a clean eslint run after removing two dead
 variables/imports.
 
-## Known issue: Next.js security update pending
+## Dependency security posture
 
-The repository intentionally preserves the source dependency versions at the
-time of migration. Next.js `16.4.4` emits a known-security-vulnerability
-warning during production builds and may initially stop once to display the
-upgrade recommendation in an interactive checkout.
-
-Treat the Next.js security upgrade as a high-priority standalone maintenance
-task. Do not hide or suppress the warning. When upgrading, read the current
-Next.js documentation in `node_modules/next/dist/docs/` because this major
+Next.js was upgraded from `16.4.4` to `16.5.0` to clear a published security
+advisory, and `npm audit` was brought to zero findings. Keep dependencies on
+patched release lines. `experimental.agentUpgrade` is set to `"security"` in
+`next.config.ts`, so Next.js only nudges agents about security upgrades. Do
+not hide or suppress security warnings. When upgrading Next.js, read the
+current documentation in `node_modules/next/dist/docs/` because this major
 version has breaking changes and agent-generated assumptions based on older
 Next.js versions are unreliable.
 
@@ -284,7 +282,6 @@ explicitly asked for the fix.
 
 ## Good next tasks for a continuing agent
 
-- Perform and verify the Next.js security upgrade as a focused PR.
 - Expand visual QA beyond English screenshots and inspect Hindi rendering.
 - Add true visual snapshot comparison if screenshots become part of CI.
 - Improve mobile editor/preview UX.

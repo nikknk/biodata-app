@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     globalNotFound: true,
+    agentUpgrade: "security",
   },
   turbopack: {
     rules: {
