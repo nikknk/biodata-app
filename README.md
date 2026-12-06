@@ -4,7 +4,7 @@
 Fill a guided form, choose a design, and download a print-ready A4 PDF or PNG.
 No sign-up · no uploads · your data never leaves your browser.
 
-- **Live:** https://nikknk.github.io/biodata-app/
+- **Live:** https://biodata.nimansoftware.com/
 - **Source:** https://github.com/nikknk/biodata-app
 
 ## Features
