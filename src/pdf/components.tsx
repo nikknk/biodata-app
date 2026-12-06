@@ -3,7 +3,7 @@ import type { Style } from "@react-pdf/types";
 import type { Row } from "./rows";
 import type { BiodataData, FrameStyle, InvocationIcon, PageBg, PageBorderStyle } from "@/lib/biodata";
 import type { DocLabels } from "./labels";
-import { CornerFlourishes, leafPath, spiralPath } from "./ornaments";
+import { CornerFlourishes, leafPath } from "./ornaments";
 
 /** Per-template palette + fonts (fonts come from docLabels(locale).fonts). */
 export interface Theme {
