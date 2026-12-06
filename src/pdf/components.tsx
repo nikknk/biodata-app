@@ -3,6 +3,7 @@ import type { Style } from "@react-pdf/types";
 import type { Row } from "./rows";
 import type { BiodataData, FrameStyle, InvocationIcon, PageBg, PageBorderStyle } from "@/lib/biodata";
 import type { DocLabels } from "./labels";
+import { CornerFlourishes, leafPath, spiralPath } from "./ornaments";
 
 /** Per-template palette + fonts (fonts come from docLabels(locale).fonts). */
 export interface Theme {
@@ -77,39 +78,68 @@ export function TextureLayer({
   if (!tex || tex === "none") return null;
   const items = [];
   if (tex === "dots") {
-    for (let y = 0; y < 16; y++)
-      for (let x = 0; x < 12; x++)
-        items.push(<Circle key={`${x}-${y}`} cx={x * 48 + 18} cy={y * 52 + 20} r={1.1} />);
-  } else if (tex === "buttis") {
-    for (let y = 0; y < 12; y++)
-      for (let x = 0; x < 9; x++)
+    // fine jaali lattice — tiny diamonds at intersections of a diagonal grid
+    for (let y = 14; y < 842; y += 34)
+      for (let x = 14; x < 595; x += 34) {
         items.push(
           <Path
             key={`${x}-${y}`}
-            d={`M ${x * 66 + 30} ${y * 66 + 16} l 4 6 l -4 6 l -4 -6 Z`}
+            d={`M ${x} ${y - 2.6} L ${x + 2.6} ${y} L ${x} ${y + 2.6} L ${x - 2.6} ${y} Z`}
           />,
         );
-  } else if (tex === "weave") {
-    for (let i = 0; i < 14; i++)
-      items.push(
-        <Path key={i} d={`M ${i * 48} 0 L ${i * 48 - 200} 842`} strokeWidth={0.7} />,
-        <Path key={`r${i}`} d={`M ${i * 48 - 300} 0 L ${i * 48} 842`} strokeWidth={0.7} />,
-      );
-  } else if (tex === "paisley") {
-    for (let y = 0; y < 7; y++)
-      for (let x = 0; x < 5; x++)
+      }
+  } else if (tex === "buttis") {
+    // staggered paisley-leaf lattice — the classic indian textile butti
+    let row = 0;
+    for (let y = 34; y < 842; y += 72) {
+      const off = row % 2 ? 38 : 0;
+      for (let x = 34 + off; x < 595; x += 76) {
+        const angle = row % 2 ? 185 : 5;
         items.push(
-          <Circle key={`${x}-${y}`} cx={x * 118 + 50} cy={y * 118 + 50} r={14} />,
-          <Circle key={`i${x}-${y}`} cx={x * 118 + 50} cy={y * 118 + 50} r={6} />,
+          <Path key={`l${x}-${y}`} d={leafPath(x, y, angle, 6.5, 2.6)} />,
+        );
+        items.push(
+          <Circle key={`d${x}-${y}`} cx={x + (row % 2 ? -5 : 5)} cy={y + 5.5} r={0.55} />,
+        );
+      }
+      row++;
+    }
+  } else if (tex === "weave") {
+    // delicate diagonal weave with tiny florets at intersections
+    for (let i = -14; i < 30; i++) {
+      items.push(
+        <Path
+          key={`a${i}`}
+          d={`M ${i * 42} 0 L ${i * 42 + 842} 842`}
+          strokeWidth={0.4}
+        />,
+      );
+      items.push(
+        <Path
+          key={`b${i}`}
+          d={`M ${i * 42} 842 L ${i * 42 + 842} 0`}
+          strokeWidth={0.4}
+        />,
+      );
+    }
+    for (let y = 21; y < 842; y += 42)
+      for (let x = 21; x < 595; x += 42)
+        items.push(
+          <Path
+            key={`f${x}-${y}`}
+            d={`M ${x} ${y - 2.2} L ${x + 2.2} ${y} L ${x} ${y + 2.2} L ${x - 2.2} ${y} Z`}
+            strokeWidth={0}
+          />,
         );
   }
   return (
     <Svg
       style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
       viewBox="0 0 595 842"
-      fill={tex === "weave" ? "none" : color}
+      fill={color}
       stroke={tex === "weave" ? color : "none"}
       fillRule="evenodd"
+      opacity={tex === "buttis" ? 0.4 : 0.55}
     >
       {items}
     </Svg>
@@ -187,6 +217,9 @@ export function SectionHeading({
       <View
         style={{ flex: 1, height: 0.7, backgroundColor: theme.accent }}
       />
+      <Svg width={7} height={7} viewBox="0 0 7 7" style={{ marginLeft: 4 }}>
+        <Path d="M 3.5 0 L 7 3.5 L 3.5 7 L 0 3.5 Z" fill={theme.accent} />
+      </Svg>
       <Text
         style={{
           marginHorizontal: 10,
@@ -487,6 +520,7 @@ export function PageFrame({
         ]}
       >
         <View style={{ border: `0.7pt solid ${c2}`, padding, flexGrow: 1 }}>
+          <CornerFlourishes color={c2} inset={3} size={52} />
           {deco}
           {children}
         </View>
@@ -502,6 +536,7 @@ export function PageFrame({
       ]}
     >
       <View style={{ border: `0.7pt solid ${c2}`, padding, flexGrow: 1 }}>
+        <CornerFlourishes color={c2} inset={3} size={52} />
         {deco}
         {children}
       </View>
