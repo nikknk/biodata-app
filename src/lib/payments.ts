@@ -7,15 +7,96 @@
  */
 export const PAYMENTS_ENABLED = false;
 
-/** Razorpay payment links per shagun amount (INR). Empty until created. */
-export const PAYMENT_LINKS: Record<number, string> = {
-  11: "",
-  21: "",
-  51: "",
-  101: "",
-};
+/**
+ * Cloudflare worker that creates razorpay orders and verifies payments.
+ * Empty until deployed — see workers/razorpay-verify/README.md.
+ */
+export const PAYMENT_WORKER_URL = "";
 
 export const PAYMENT_AMOUNTS = [11, 21, 51, 101];
+
+export interface RazorpaySuccess {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (opts: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+let checkoutLoading: Promise<void> | null = null;
+/** Lazy-load razorpay's checkout.js once. */
+export function loadRazorpayCheckout(): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  if (window.Razorpay) return Promise.resolve();
+  if (!checkoutLoading) {
+    checkoutLoading = new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = "https://checkout.razorpay.com/v1/checkout.js";
+      el.onload = () => resolve();
+      el.onerror = () => reject(new Error("razorpay checkout failed to load"));
+      document.head.appendChild(el);
+    });
+  }
+  return checkoutLoading;
+}
+
+/** create-order -> razorpay checkout modal -> verify -> unlock token. */
+export async function payAndUnlock(
+  amountInr: number,
+  opts: { coupon?: string; name?: string; onUnlocked: (token: string) => void },
+): Promise<void> {
+  const res = await fetch(`${PAYMENT_WORKER_URL}/create-order`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amountInr, coupon: opts.coupon }),
+  });
+  if (!res.ok) throw new Error("order failed");
+  const { orderId, keyId, amountPaise } = (await res.json()) as {
+    orderId: string;
+    keyId: string;
+    amountPaise: number;
+  };
+  await loadRazorpayCheckout();
+  if (!window.Razorpay) throw new Error("checkout unavailable");
+  await new Promise<void>((resolve, reject) => {
+    const rzp = new window.Razorpay!({
+      key: keyId,
+      amount: amountPaise,
+      currency: "INR",
+      name: "Shubh Biodata",
+      description: `Download unlock — ₹${amountPaise / 100}`,
+      order_id: orderId,
+      prefill: opts.name ? { name: opts.name } : undefined,
+      theme: { color: "#ea580c" },
+      modal: { ondismiss: () => reject(new Error("dismissed")) },
+      handler: async (resp: RazorpaySuccess) => {
+        try {
+          const vr = await fetch(`${PAYMENT_WORKER_URL}/verify`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderId: resp.razorpay_order_id,
+              paymentId: resp.razorpay_payment_id,
+              signature: resp.razorpay_signature,
+            }),
+          });
+          if (!vr.ok) throw new Error("verify failed");
+          const { unlock } = (await vr.json()) as { unlock: string };
+          storeUnlock(unlock);
+          opts.onUnlocked(unlock);
+          resolve();
+        } catch (e) {
+          reject(e instanceof Error ? e : new Error("verify failed"));
+        }
+      },
+    });
+    rzp.open();
+  });
+}
 
 const KEY = "shubh-biodata-unlock";
 

@@ -380,6 +380,8 @@
     "text": "Your biodata is ready! Unlock unlimited PDF downloads, PNG export and share links with a small one-time payment — pick any amount.",
     "payButton": "Pay & unlock",
     "note": "One-time payment · unlocks all downloads in this browser · secure payment via Razorpay",
-    "close": "Close"
+    "close": "Close",
+    "couponHint": "Coupon code (optional)",
+    "error": "Payment could not be verified — if money was deducted, contact support with the payment id."
   }
 }
