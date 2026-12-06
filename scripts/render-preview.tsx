@@ -23,6 +23,7 @@ async function main() {
   const locale = (argL?.split("=")[1] ?? "en") as "en" | "hi";
   const cover = process.argv.includes("--cover");
   const heavy = process.argv.includes("--heavy");
+  const devfont = process.argv.includes("--devfont");
 
   const OUT = resolve("render-preview/out");
   mkdirSync(OUT, { recursive: true });
