@@ -71,7 +71,17 @@ export default async function LandingPage({
               aria-hidden
               className="absolute -inset-3 rotate-2 rounded-2xl bg-gradient-to-br from-saffron-200 to-maroon-700/20 opacity-60"
             />
-            <HeroBiodata t={t} />
+<div className="relative flex items-center justify-center px-6 py-6">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+              <img src="/template-previews/royal.webp" alt="" aria-hidden
+                className="absolute w-44 -rotate-6 rounded-lg border border-stone-200 shadow-lg opacity-90 -translate-x-24 translate-y-3 sm:w-52" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+              <img src="/template-previews/traditional.webp" alt="" aria-hidden
+                className="absolute w-44 rotate-6 rounded-lg border border-stone-200 shadow-lg opacity-90 translate-x-24 translate-y-3 sm:w-52" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+              <img src="/template-previews/imperial.webp" alt={tt("imperial")}
+                className="relative w-52 rounded-lg border border-stone-200 shadow-2xl sm:w-60" />
+            </div>
           </div>
         </div>
       </section>
@@ -202,46 +212,6 @@ export default async function LandingPage({
           </a>
         </div>
       </footer>
-    </div>
-  );
-}
-
-
-/** Stylized mini-biodata card for the hero — pure JSX, no raster assets. */
-function HeroBiodata({ t }: { t: (k: string) => string }) {
-  const rows: [string, string][] = [
-    [t("mockName"), "Aarav Sharma"],
-    [t("mockDob"), "15 March 1995"],
-    [t("mockGotra"), "Kaushik"],
-    [t("mockEdu"), "B.Tech, IIT Delhi"],
-    [t("mockOcc"), "Senior Software Engineer"],
-    [t("mockFam"), "Sharma Parivar, Jaipur"],
-  ];
-  return (
-    <div className="relative rounded-xl border-2 border-maroon-700/80 bg-[#fffdf6] p-1.5 shadow-warm-md">
-      <div className="rounded-lg border border-saffron-500/50 px-6 py-8">
-        <p className="text-center text-[10px] tracking-[0.2em] text-maroon-700">
-          ॥ श्री गणेशाय नमः ॥
-        </p>
-        <div className="mx-auto mt-4 h-14 w-11 rounded-t-full border-2 border-saffron-600/60 bg-saffron-50" />
-        <h3 className="mt-3 text-center font-serif text-xl font-bold text-maroon-800">
-          {t("mockTitle")}
-        </h3>
-        <div className="mx-auto mt-2 h-px w-24 bg-saffron-500/60" />
-        <dl className="mt-5 space-y-2.5">
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex gap-3 text-[11px]">
-              <dt className="w-20 shrink-0 font-semibold text-stone-500">{k}</dt>
-              <dd className="text-stone-800">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-6 flex justify-center gap-1">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="h-1 w-1 rounded-full bg-saffron-500/70" />
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

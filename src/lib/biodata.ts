@@ -16,6 +16,9 @@ export type TemplateId =
   | "firuza";
 
 export const TEMPLATE_IDS: TemplateId[] = [
+  "imperial",
+  "sindoor",
+  "firuza",
   "traditional",
   "royal",
   "modern",
@@ -28,9 +31,6 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "banarasi",
   "kalash",
   "navy",
-  "imperial",
-  "sindoor",
-  "firuza",
 ];
 
 export type OutputLocale = "en" | "hi";
