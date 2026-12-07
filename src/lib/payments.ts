@@ -9,9 +9,28 @@ export const PAYMENTS_ENABLED = false;
 
 /**
  * Cloudflare worker that creates razorpay orders and verifies payments.
- * Empty until deployed — see workers/razorpay-verify/README.md.
+ * Deployed instance — see workers/razorpay-verify/README.md.
  */
-export const PAYMENT_WORKER_URL = "";
+export const PAYMENT_WORKER_URL =
+  "https://shubh-biodata-pay.nimansoftware.workers.dev";
+
+/**
+ * Effective gate state. Beyond the compile-time flag there is a test-only
+ * localStorage override (`shubh-biodata-paytest=1`) used to exercise the live
+ * payment flow before public activation. The override can only turn the gate
+ * ON, never off — it cannot bypass payment, so it is safe to ship.
+ */
+export function paymentsEnabled(): boolean {
+  if (PAYMENTS_ENABLED) return true;
+  try {
+    return (
+      typeof window !== "undefined" &&
+      localStorage.getItem("shubh-biodata-paytest") === "1"
+    );
+  } catch {
+    return false;
+  }
+}
 
 export const PAYMENT_AMOUNTS = [11, 21, 51, 101];
 
