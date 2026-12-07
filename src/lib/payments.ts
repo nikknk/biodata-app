@@ -23,10 +23,12 @@ export const PAYMENT_WORKER_URL =
 export function paymentsEnabled(): boolean {
   if (PAYMENTS_ENABLED) return true;
   try {
-    return (
-      typeof window !== "undefined" &&
-      localStorage.getItem("shubh-biodata-paytest") === "1"
-    );
+    if (typeof window === "undefined") return false;
+    // `?paytest` in the URL arms the override so testers need no devtools.
+    if (new URLSearchParams(window.location.search).has("paytest")) {
+      localStorage.setItem("shubh-biodata-paytest", "1");
+    }
+    return localStorage.getItem("shubh-biodata-paytest") === "1";
   } catch {
     return false;
   }
