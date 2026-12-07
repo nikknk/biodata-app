@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check, Download, FileImage, Link2, RotateCcw, Trash2, Undo2 } from "lucide-react";
 import { pdf } from "@react-pdf/renderer";
 import PricingModal from "./PricingModal";
-import { captureUnlockFromUrl, isUnlocked, PAYMENTS_ENABLED } from "@/lib/payments";
+import { captureUnlockFromUrl, isUnlocked, paymentsEnabled } from "@/lib/payments";
 import QRCode from "qrcode";
 import { TEMPLATE_IDS, type OutputLocale } from "@/lib/biodata";
 import { draftName, useBiodataStore } from "@/store/biodata-store";
@@ -284,12 +284,12 @@ export function ActionBar({ compact = false }: { compact?: boolean }) {
   const [imgBusy, setImgBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showPricing, setShowPricing] = useState(false);
-  const [unlocked, setUnlocked] = useState(!PAYMENTS_ENABLED);
+  const [unlocked, setUnlocked] = useState(() => !paymentsEnabled());
 
   useEffect(() => {
     captureUnlockFromUrl();
     // deferred — react forbids synchronous setState inside effects
-    queueMicrotask(() => setUnlocked(!PAYMENTS_ENABLED || isUnlocked()));
+    queueMicrotask(() => setUnlocked(!paymentsEnabled() || isUnlocked()));
   }, []);
 
   /** Payment gate: run the action only when unlocked, else open pricing. */
